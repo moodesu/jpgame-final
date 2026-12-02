@@ -64,3 +64,6 @@ body.dark .header #theme-toggle #sun { display:block !important; color:#f3f7fb; 
  .header .logo > a img { width:29px; height:29px; }
  .header #theme-toggle { width:30px; height:34px; }
 }
+
+body:not(.dark) .header .logo > a img { filter:brightness(0) saturate(100%); }
+body.dark .header .logo > a img { filter:brightness(0) invert(1); }
