@@ -1,3 +1,36 @@
+<script>
+(() => {
+  const nav = document.querySelector('.header .nav');
+  const menu = nav && nav.querySelector('#menu');
+  if (!nav || !menu || nav.querySelector('.jpv2-menu-toggle')) return;
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'jpv2-menu-toggle';
+  toggle.setAttribute('aria-label', 'Open navigation menu');
+  toggle.setAttribute('aria-controls', 'menu');
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.innerHTML = '<span></span><span></span><span></span>';
+  nav.insertBefore(toggle, menu);
+  nav.classList.add('jpv2-mobile-nav-ready');
+
+  function setOpen(open) {
+    nav.classList.toggle('menu-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+  }
+  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  menu.addEventListener('click', event => {
+    if (event.target.closest('a')) setOpen(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') setOpen(false);
+  });
+  document.addEventListener('click', event => {
+    if (!nav.contains(event.target)) setOpen(false);
+  });
+  window.matchMedia('(min-width: 761px)').addEventListener('change', () => setOpen(false));
+})();
+</script>
 {{- if and .IsPage (eq .Section "blog") }}
 <div class="jpv2-progress" id="jpv2-reading-progress" aria-hidden="true"></div>
 <dialog class="jpv2-lightbox" id="jpv2-image-dialog" aria-label="Expanded tutorial screenshot">
