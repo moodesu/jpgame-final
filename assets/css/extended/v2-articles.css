@@ -14,7 +14,7 @@ body:has(.post-single) .main { max-width: 1180px; }
 .post-single .post-content li { padding-left:.2em; margin-bottom:.45em; }
 .post-single .post-content li::marker { color:#b58037; font-weight:700; }
 .post-single .post-content a { color:#bd7628; text-underline-offset:3px; }
-.dark .post-single .post-content a { color:#f1bd76; }
+html[data-theme="dark"] .post-single .post-content a { color:#f1bd76; }
 .post-single .post-content strong { color:var(--primary); }
 .post-single .post-content blockquote { border-left:4px solid #e5a74f; border-radius:0 7px 7px 0; padding:16px 20px; background:var(--code-bg); color:var(--content); }
 .post-single .post-content pre { border-radius:11px; padding:18px; overflow:auto; }
