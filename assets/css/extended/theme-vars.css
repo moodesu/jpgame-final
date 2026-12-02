@@ -14,7 +14,7 @@
   --code-bg: #e9f0f6;
   --border: #d9e3eb;
 }
-.dark {
+[data-theme="dark"] {
   --theme: #0c1825;
   --entry: #152538;
   --primary: #f1f6fb;
@@ -58,3 +58,28 @@ body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
   .post-entry { transition: none; }
   .post-entry:hover { transform: none; }
 }
+
+/* Shared JP Game surfaces follow PaperMod's canonical html[data-theme] state. */
+:root {
+  --jpv2-header-bg: #f1f5f8;
+  --jpv2-header-fg: #102438;
+  --jpv2-header-muted: #294357;
+  --jpv2-header-border: #d6e0e8;
+  --jpv2-accent: #d5953c;
+}
+html[data-theme="dark"] {
+  --jpv2-header-bg: #102438;
+  --jpv2-header-fg: #f3f7fb;
+  --jpv2-header-muted: #eaf1f7;
+  --jpv2-header-border: #ffffff24;
+  --jpv2-accent: #f0b55d;
+}
+.header {
+  background: var(--jpv2-header-bg);
+  color: var(--jpv2-header-fg);
+}
+.header .logo a, .header #menu a, .header #theme-toggle {
+  color: var(--jpv2-header-fg);
+}
+html[data-theme="light"] .header .logo a img { filter: brightness(0) saturate(100%); }
+html[data-theme="dark"] .header .logo a img { filter: brightness(0) invert(1); }
