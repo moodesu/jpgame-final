@@ -40,3 +40,10 @@ html[data-theme="dark"] .post-single .post-content a { color:#f1bd76; }
 .jpv2-lightbox button {position:fixed;right:18px;top:14px;width:42px;height:42px;background:#fff;color:#102438;border-radius:50%;font-size:25px;line-height:1;cursor:pointer;}
 @media(max-width:700px) {.post-single .post-header {padding-top:10px;}.post-single .post-content {font-size:1rem;line-height:1.75;}.post-single .toc {padding:15px;}.post-single .post-content table th,.post-single .post-content table td {padding:8px 10px;}.jpv2-lightbox{padding:16px;}}
 @media(prefers-reduced-motion:reduce){.jpv2-progress{transition:none;}}
+
+/* Article links and accents use the same theme-aware brand accent. */
+body:not(.dark) .post-single .post-content a { color:var(--jpv2-accent-strong); }
+body.dark .post-single .post-content a { color:var(--jpv2-accent-strong); }
+.post-single .post-content li::marker { color:var(--jpv2-accent); }
+.post-single .post-content blockquote { border-left-color:var(--jpv2-accent); }
+.post-single .toc a:hover { color:var(--jpv2-accent); }
