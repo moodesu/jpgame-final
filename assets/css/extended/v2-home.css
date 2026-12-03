@@ -50,3 +50,18 @@ body:has(.jpv2-hero) .main { max-width: 1180px; }
 @media(max-width:800px) {.jpv2-hero {grid-template-columns:1fr;}.jpv2-hero-visual {min-height:230px;}.jpv2-topic-grid,.jpv2-article-grid {grid-template-columns:repeat(2,minmax(0,1fr));}.jpv2-feature-card {grid-template-columns:1fr;}.jpv2-feature-image {min-height:260px;}}
 @media(max-width:550px) {.jpv2-hero {border-radius:12px;}.jpv2-hero-content {padding:30px 24px;}.jpv2-section {margin-top:43px;}.jpv2-topic-grid,.jpv2-article-grid {grid-template-columns:1fr;}.jpv2-topic {min-height:185px;}.jpv2-section-head p {display:none;}.jpv2-feature-image {min-height:200px;}.jpv2-visual-bottom {font-size:.62rem;}}
 @media(prefers-reduced-motion:reduce) {.jpv2-topic,.jpv2-article {transition:none;}.jpv2-topic:hover,.jpv2-article:hover {transform:none;}}
+
+/* Brand hero is intentionally navy in BOTH themes; keep its text independent of global heading colours. */
+.jpv2-hero { background:var(--jpv2-brand); color:var(--jpv2-brand-text); }
+.jpv2-hero h1,.jpV2-hero h1,#jpv2-headline { color:#f5f8fa !important; }
+.jpv2-hero h1 em { color:#efb45e !important; }
+.jpv2-hero p { color:var(--jpv2-brand-muted); }
+.jpv2-eyebrow,.jpv2-hero-meta,.jpv2-text-link { color:var(--jpv2-brand-text); }
+.jpv2-hero-visual { background:linear-gradient(155deg,#24465d 0%,#183950 48%,#0b1d2b 100%); }
+.jpv2-section .jpv2-kicker,.jpv2-card-label { color:var(--jpv2-accent); }
+.jpv2-topic-icon,.jpv2-topic-arrow,.jpv2-read-link,.jpV2-section-head .jpv2-kicker { color:var(--jpv2-accent); }
+.jpv2-topic:hover,.jpv2-article:hover { border-color:var(--jpv2-accent); }
+.jpv2-feature-image { background:linear-gradient(135deg,#24465d,#0d2539); }
+.jpv2-feature-placeholder { color:#ffffff25; }
+.jpv2-feature-copy { color:var(--primary); }
+.jpv2-article,.jpV2-topic { color:var(--primary); }
