@@ -1,6 +1,6 @@
 /* JP Game V2 — responsive PaperMod header and mobile navigation */
 
-.header { position:relative; z-index:100; width:100%; background:var(--jpv2-header-bg); color:var(--jpv2-header-fg); border-bottom:3px solid #edab49; transition:background-color .18s ease,color .18s ease; }
+.header { position:relative; z-index:100; width:100%; background:var(--jpv2-header-bg); color:var(--jpv2-header-fg); border-bottom:3px solid var(--jpv2-accent); transition:background-color .18s ease,color .18s ease; }
 .header .nav { width:100%; max-width:1180px; min-height:70px; margin:0 auto; padding:9px 24px; display:flex; align-items:center; justify-content:space-between; gap:24px; position:relative; }
 .header .logo { display:flex; align-items:center; gap:12px; min-width:0; margin:0 auto 0 0; font-weight:800; letter-spacing:.02em; }
 .header .logo > a { display:flex; align-items:center; gap:10px; white-space:nowrap; color:var(--jpv2-header-fg); font-size:clamp(1.4rem,2.4vw,1.85rem); }
@@ -12,7 +12,7 @@
 .header #menu { display:flex; flex:0 0 auto; align-items:center; justify-content:flex-end; flex-wrap:nowrap; gap:clamp(14px,2.2vw,28px); margin:0; padding:0; list-style:none; }
 .header #menu li { margin:0; padding:0; }
 .header #menu a { display:inline-flex; align-items:center; min-height:42px; color:var(--jpv2-header-muted); font-size:.91rem; font-weight:650; text-decoration:none; white-space:nowrap; }
-.header #menu a:hover,.header #menu a span.active { color:#f0b45e; }
+.header #menu a:hover,.header #menu a span.active { color:var(--jpv2-accent); }
 .header .jpv2-menu-toggle { display:none; align-items:center; justify-content:center; flex-direction:column; gap:5px; width:42px; height:42px; padding:10px; border:1px solid var(--jpv2-header-border); border-radius:9px; background:transparent; color:var(--jpv2-header-fg); cursor:pointer; }
 .header .jpv2-menu-toggle span { display:block; width:20px; height:2px; border-radius:2px; background:currentColor; transition:transform .18s ease,opacity .18s ease; }
 .header .jpv2-menu-toggle[aria-expanded="true"] span:first-child { transform:translateY(7px) rotate(45deg); }
@@ -27,7 +27,7 @@
   .header #theme-toggle { width:34px; height:38px; }
   .header .jpv2-menu-toggle { display:flex; flex:0 0 auto; }
   .header .nav.jpv2-mobile-nav-ready #menu { display:none; }
-  .header .nav.jpv2-mobile-nav-ready.menu-open #menu { display:flex; position:absolute; top:calc(100% + 3px); left:0; right:0; z-index:110; flex-direction:column; align-items:stretch; gap:0; padding:8px 16px 14px; background:var(--jpv2-header-bg); border-bottom:3px solid #edab49; box-shadow:0 12px 24px #07152226; }
+  .header .nav.jpv2-mobile-nav-ready.menu-open #menu { display:flex; position:absolute; top:calc(100% + 3px); left:0; right:0; z-index:110; flex-direction:column; align-items:stretch; gap:0; padding:8px 16px 14px; background:var(--jpv2-header-bg); border-bottom:3px solid var(--jpv2-accent); box-shadow:0 12px 24px #07152226; }
   .header #menu li { width:100%; border-top:1px solid var(--jpv2-header-border); }
   .header #menu li:first-child { border-top:0; }
   .header #menu a { display:flex; width:100%; min-height:48px; padding:8px 4px; font-size:1rem; }
@@ -43,11 +43,13 @@
 
 /* PaperMod renders both theme glyphs; explicitly show only the glyph for the current mode. */
 .header #theme-toggle { position:relative; }
-.header #theme-toggle svg { width:21px; height:21px; flex:0 0 21px; fill:none; stroke:currentColor; stroke-width:1.8; }
-html[data-theme="light"] .header #theme-toggle .moon { display:block !important; color:#102438; }
-html[data-theme="light"] .header #theme-toggle .sun { display:none !important; }
-html[data-theme="dark"] .header #theme-toggle .moon { display:none !important; }
-html[data-theme="dark"] .header #theme-toggle .sun { display:block !important; color:#f3f7fb; }
+.header #theme-toggle svg { display:none !important; width:21px; height:21px; flex:0 0 21px; fill:none; stroke:currentColor; stroke-width:1.8; }
+.header #theme-toggle #moon { display:none !important; }
+.header #theme-toggle #sun { display:none !important; }
+body:not(.dark) .header #theme-toggle #moon { display:block !important; color:#142b3e; }
+body:not(.dark) .header #theme-toggle #sun { display:none !important; }
+body.dark .header #theme-toggle #moon { display:none !important; }
+body.dark .header #theme-toggle #sun { display:block !important; color:#f5f8fa; }
 .header #theme-toggle:hover { background:color-mix(in srgb,var(--jpv2-header-fg) 10%,transparent); }
 .header .logo-switches { flex:0 0 auto; }
 @media(max-width:760px) {
@@ -63,11 +65,11 @@ html[data-theme="dark"] .header #theme-toggle .sun { display:block !important; c
  .header #theme-toggle { width:30px; height:34px; }
 }
 
-html[data-theme="light"] .header .logo > a img { filter:brightness(0) saturate(100%); }
-html[data-theme="dark"] .header .logo > a img { filter:brightness(0) invert(1); }
+body:not(.dark) .header .logo > a img { filter:brightness(0) saturate(100%); }
+body.dark .header .logo > a img { filter:brightness(0) invert(1); }
 
 /* PaperMod's native theme switch exposes .moon and .sun SVGs. */
-html[data-theme="light"] .header #theme-toggle .moon { display:block !important; }
-html[data-theme="light"] .header #theme-toggle .sun { display:none !important; }
-html[data-theme="dark"] .header #theme-toggle .moon { display:none !important; }
-html[data-theme="dark"] .header #theme-toggle .sun { display:block !important; }
+body:not(.dark) .header #theme-toggle #moon { display:block !important; }
+body:not(.dark) .header #theme-toggle #sun { display:none !important; }
+body.dark .header #theme-toggle #moon { display:none !important; }
+body.dark .header #theme-toggle #sun { display:block !important; }
