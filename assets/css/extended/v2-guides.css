@@ -27,3 +27,14 @@ body:has(.jpv2-directory) .main {max-width:1180px;}
 .jpv2-directory-card-bottom a {color:var(--primary);font-weight:800;}
 .jpv2-directory-empty {padding:30px;border:1px dashed var(--border);border-radius:12px;text-align:center;color:var(--secondary);}
 @media(max-width:680px) {.jpv2-directory-grid {grid-template-columns:1fr;}.jpv2-directory-card {min-height:200px;padding:20px;}.jpv2-directory-head {padding:28px 22px;}.jpv2-directory-tools button {padding:9px 12px;}}
+
+/* Guide masthead uses the same fixed brand surface as the homepage hero. */
+.jpv2-directory-head { background:linear-gradient(125deg,#10283d,#183950); color:#f5f8fa; }
+.jpv2-directory-head h1 { color:#f5f8fa !important; }
+.jpv2-directory-head h1 em { color:#efb45e; }
+.jpv2-directory-head .jpv2-kicker { color:#efb45e; }
+.jpv2-directory-head p { color:#c7d6e1; }
+.jpv2-directory-search label { color:#e4edf2; }
+.jpv2-directory-search input { color:#142b3e; background:#f8fafb; border-color:#cbd7df; }
+.jpv2-directory-tools button.active { background:var(--jpv2-accent); color:#142b3e; border-color:var(--jpv2-accent); }
+.jpv2-directory-card h2 a:hover,.jpv2-directory-card-bottom a:hover { color:var(--jpv2-accent); }
