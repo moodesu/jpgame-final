@@ -1,0 +1,126 @@
+/* JP GAME — definitive visual system. Loaded last to supersede legacy PaperMod/V2 rules.
+   Theme state remains PaperMod's body.dark class and native preference persistence. */
+
+/* LIGHT */
+:root {
+  color-scheme: light;
+  --theme: #f4f7f9;
+  --entry: #ffffff;
+  --primary: #142b3e;
+  --secondary: #52697a;
+  --tertiary: #e3eaf0;
+  --content: #263b4c;
+  --code-bg: #e9eff3;
+  --border: #d7e1e8;
+  --jpv2-header-bg: #ffffff;
+  --jpv2-header-fg: #142b3e;
+  --jpv2-header-muted: #40596b;
+  --jpv2-header-border: #d7e1e8;
+  --jpv2-accent: #b87928;
+  --jpv2-accent-strong: #98601e;
+  --jpv2-brand: #10283d;
+  --jpv2-brand-raised: #183950;
+  --jpv2-brand-text: #f5f8fa;
+  --jpv2-brand-muted: #c7d6e1;
+  --jpv2-shadow: 0 8px 26px rgba(13,35,51,.07);
+}
+
+/* DARK */
+body.dark {
+  color-scheme: dark;
+  --theme: #0d1b28;
+  --entry: #142a3b;
+  --primary: #f1f5f8;
+  --secondary: #b2c2ce;
+  --tertiary: #294253;
+  --content: #dce6ed;
+  --code-bg: #1c3446;
+  --border: #2b4557;
+  --jpv2-header-bg: #10283d;
+  --jpv2-header-fg: #f5f8fa;
+  --jpv2-header-muted: #d7e2e9;
+  --jpv2-header-border: #355064;
+  --jpv2-accent: #efb45e;
+  --jpv2-accent-strong: #f4c77f;
+  --jpv2-brand: #10283d;
+  --jpv2-brand-raised: #183950;
+  --jpv2-brand-text: #f5f8fa;
+  --jpv2-brand-muted: #c7d6e1;
+  --jpv2-shadow: 0 8px 28px rgba(0,0,0,.2);
+}
+
+/* Apply the theme to the actual page canvas, not just PaperMod's cards. */
+html, body { min-height: 100%; background: var(--theme) !important; }
+body { color: var(--primary); font-family: system-ui,-apple-system,"Segoe UI",sans-serif; }
+.main, .list, .post-single, .archive, .terms, .profile { background: transparent; color: var(--primary); }
+.post-content, .post-content p, .post-content li { color: var(--content); }
+h1,h2,h3,h4,h5,h6 { color: var(--primary); }
+a { color: var(--jpv2-accent-strong); }
+a:hover { color: var(--jpv2-accent); }
+hr, .post-content hr { border-color: var(--border); }
+
+/* Shared chrome */
+.header { background: var(--jpv2-header-bg) !important; color: var(--jpv2-header-fg) !important; border-bottom: 3px solid var(--jpv2-accent) !important; }
+.header .logo a, .header #menu a, .header #theme-toggle { color: var(--jpv2-header-fg) !important; }
+.header #menu a { color: var(--jpv2-header-muted) !important; }
+.header #menu a:hover, .header #menu a span.active { color: var(--jpv2-accent) !important; }
+.footer { color: var(--secondary); }
+body:not(.dark) .header .logo img { filter: brightness(0) saturate(100%); }
+body.dark .header .logo img { filter: brightness(0) invert(1); }
+
+/* Native PaperMod theme button: actual inline SVG IDs are moon and sun.
+   Hide both unconditionally, then expose exactly one according to body.dark. */
+.header #theme-toggle #moon,
+.header #theme-toggle #sun { display: none !important; visibility: hidden !important; }
+body:not(.dark) .header #theme-toggle #moon { display: block !important; visibility: visible !important; }
+body.dark .header #theme-toggle #sun { display: block !important; visibility: visible !important; }
+
+/* Cards and common components */
+.first-entry, .post-entry, .toc, .a350-flight-nav,
+.jpv2-topic, .jpV2-topic, .jpV2-article, .jpV2-feature-card,
+.jpv2-article, .jpV2-feature-card, .jpV2-directory-card,
+.jpv2-directory-card, .post-single .paginav {
+  background: var(--entry);
+  color: var(--primary);
+  border-color: var(--border);
+  box-shadow: var(--jpv2-shadow);
+}
+.post-entry .entry-header h2, .post-entry .entry-content,
+.jpv2-topic-title, .jpv2-feature-copy, .jpv2-article h3 { color: var(--primary); }
+.post-entry .entry-content, .jpv2-topic-desc, .jpv2-feature-copy p,
+.jpv2-article p, .post-meta, .breadcrumbs { color: var(--secondary); }
+.post-content h2 { border-color: var(--border); }
+.post-content th, .post-content code:not(pre code) { background: var(--code-bg); }
+.post-content blockquote { background: var(--code-bg); color: var(--content); border-left-color: var(--jpv2-accent); }
+.post-content table, .post-content th, .post-content td { border-color: var(--border); }
+.toc { background: var(--entry); border-color: var(--border); }
+.terms-tags a, .post-tags a { background: var(--code-bg); color: var(--primary); }
+.pagination a { background: var(--jpv2-accent); color: #142b3e; }
+.a350-flight-nav__item { background: var(--theme); color: var(--primary); border-color: var(--border); }
+.a350-flight-nav__item.is-current { border-color: var(--jpv2-accent); background: color-mix(in srgb,var(--jpv2-accent) 12%,var(--entry)); }
+
+/* Brand panels deliberately stay navy in BOTH themes, with guaranteed contrast. */
+.jpv2-hero, .jpv2-directory-head {
+  background: linear-gradient(125deg,#10283d 0%,#183950 100%) !important;
+  color: #f5f8fa !important;
+}
+.jpv2-hero h1, .jpV2-hero h1, #jpv2-headline,
+.jpv2-directory-head h1 { color: #f5f8fa !important; }
+.jpv2-hero h1 em, .jpV2-hero h1 em, #jpv2-headline em,
+.jpv2-directory-head h1 em, .jpV2-hero h1 strong { color: #efb45e !important; }
+.jpv2-hero p, .jpV2-hero p, .jpV2-directory-head p { color: #c7d6e1 !important; }
+.jpv2-eyebrow, .jpV2-eyebrow, .jpV2-directory-head .jpv2-kicker { color: #efb45e !important; }
+.jpv2-hero-meta, .jpV2-hero-meta, .jpv2-text-link { color: #e1eaf0 !important; }
+.jpv2-button { background: #efb45e !important; color: #142b3e !important; }
+.jpv2-directory-search label { color: #e1eaf0 !important; }
+.jpv2-directory-search input { background: #fff !important; color: #142b3e !important; border-color: #d7e1e8 !important; }
+.jpv2-directory-tools button { background: var(--entry); color: var(--primary); border-color: var(--border); }
+.jpv2-directory-tools button.active { background: var(--jpv2-accent); color: #142b3e; border-color: var(--jpv2-accent); }
+.jpv2-card-label, .jpv2-topic-icon, .jpv2-topic-arrow, .jpv2-read-link { color: var(--jpv2-accent); }
+
+/* Keep code blocks legible in either scheme. */
+pre, .highlight pre { background: var(--code-bg) !important; }
+code { color: var(--content); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
