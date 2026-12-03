@@ -12,3 +12,6 @@
 [data-theme="dark"] .logo img {
   filter: invert(1);
 }
+/* Legacy logo rule follows PaperMod's body.dark theme state. */
+body.dark .logo img { filter:brightness(0) invert(1); }
+body:not(.dark) .logo img { filter:brightness(0) saturate(100%); }
