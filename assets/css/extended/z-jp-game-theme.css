@@ -1,0 +1,111 @@
+/* JP GAME — canonical visual system
+   Loaded last from assets/css/extended/z-jp-game-theme.css.
+   PaperMod theme state: body.dark. Do not use data-theme selectors. */
+:root {
+  color-scheme: light;
+  --theme:#F4F7F9;
+  --entry:#FFFFFF;
+  --primary:#142B3E;
+  --secondary:#52697A;
+  --tertiary:#DCE5EB;
+  --content:#263B4C;
+  --code-bg:#E9EFF3;
+  --border:#D6E0E7;
+  --jpv2-accent:#B87928;
+  --jpv2-accent-strong:#9E641E;
+  --jpv2-brand:#10283D;
+  --jpv2-brand-raised:#183950;
+  --jpv2-brand-text:#F5F8FA;
+  --jpv2-brand-muted:#C7D6E1;
+  --jpv2-header-bg:#F4F7F9;
+  --jpv2-header-fg:#142B3E;
+  --jpv2-header-muted:#52697A;
+  --jpv2-header-border:#D6E0E7;
+  --jpv2-shadow:0 8px 26px rgba(13,35,51,.07);
+}
+body.dark {
+  color-scheme:dark;
+  --theme:#0D1B28;
+  --entry:#142A3B;
+  --primary:#F1F5F8;
+  --secondary:#B2C2CE;
+  --tertiary:#294253;
+  --content:#DCE6ED;
+  --code-bg:#1C3446;
+  --border:#2B4557;
+  --jpv2-accent:#EFB45E;
+  --jpv2-accent-strong:#F4C77F;
+  --jpv2-brand:#10283D;
+  --jpv2-brand-raised:#183950;
+  --jpv2-brand-text:#F5F8FA;
+  --jpv2-brand-muted:#C7D6E1;
+  --jpv2-header-bg:#10283D;
+  --jpv2-header-fg:#F5F8FA;
+  --jpv2-header-muted:#D7E2E9;
+  --jpv2-header-border:#355064;
+  --jpv2-shadow:0 8px 28px rgba(0,0,0,.20);
+}
+
+/* Global PaperMod surfaces and typography */
+html,body { background:var(--theme)!important; }
+body { color:var(--primary); }
+.main,.main .list,.main .post-single { color:var(--primary); }
+a { color:var(--primary); }
+.post-content,.post-description,.entry-content { color:var(--content); }
+.post-content h1,.post-content h2,.post-content h3,.post-content h4,
+.post-title,.entry-header h1,.entry-header h2 { color:var(--primary); }
+.post-content h2 { border-color:var(--border); }
+.post-content a { color:var(--jpv2-accent-strong); }
+.post-content th { background:var(--code-bg); }
+.post-content table,.post-content td,.post-content th { border-color:var(--border); }
+code { background:var(--code-bg); }
+pre,.highlight pre { background:var(--code-bg)!important; }
+.toc,.first-entry,.post-entry,.archive-entry,.terms-tags a {
+  background:var(--entry); border-color:var(--border); color:var(--primary);
+}
+.post-meta,.breadcrumbs,.entry-content,.pagination a { color:var(--secondary); }
+hr { border-color:var(--border); }
+
+/* Header and actual PaperMod theme-toggle SVG IDs */
+.header { background:var(--jpv2-header-bg)!important; color:var(--jpv2-header-fg); border-bottom:3px solid var(--jpv2-accent); }
+.header .logo a,.header #menu a,.header #theme-toggle { color:var(--jpv2-header-fg); }
+.header #menu a { color:var(--jpv2-header-muted); }
+.header #theme-toggle #moon,.header #theme-toggle #sun { display:none!important; }
+body:not(.dark) .header #theme-toggle #moon { display:block!important; }
+body.dark .header #theme-toggle #sun { display:block!important; }
+.header #theme-toggle svg { fill:none; stroke:currentColor; }
+
+/* Consistent cards, controls and interaction states */
+.first-entry,.post-entry,.jpv2-topic,.jpv2-article,.jpv2-feature-card,
+.jpv2-directory-card,.toc {
+  background:var(--entry); color:var(--primary); border-color:var(--border);
+}
+.jpv2-topic-title,.jpv2-article h3,.jpv2-feature-copy h3,
+.jpv2-directory-card h2,.jpV2-all-link { color:var(--primary); }
+.jpv2-topic-desc,.jpv2-article p,.jpv2-feature-copy p,
+.jpv2-directory-card p { color:var(--secondary); }
+.jpv2-topic,.jpv2-article,.jpv2-directory-card { box-shadow:var(--jpv2-shadow); }
+.jpv2-topic:hover,.jpv2-article:hover,.jpV2-directory-card:hover { border-color:var(--jpv2-accent); }
+.jpv2-section .jpv2-kicker,.jpv2-card-label,.jpv2-topic-icon,
+.jpv2-topic-arrow,.jpv2-read-link,.jpV2-section-head .jpv2-kicker { color:var(--jpv2-accent); }
+.jpv2-directory-tools button { color:var(--primary); background:var(--entry); border-color:var(--border); }
+.jpv2-directory-tools button.active { color:#142B3E; background:var(--jpv2-accent); border-color:var(--jpv2-accent); }
+
+/* Brand mastheads deliberately remain navy in both modes */
+.jpv2-hero,.jpv2-directory-head {
+  background:linear-gradient(125deg,#10283D,#183950)!important;
+  color:#F5F8FA!important;
+}
+.jpv2-hero h1,.jpV2-hero h1,.jpV2-hero h1 *,
+#jpv2-headline,.jpv2-directory-head h1 { color:#F5F8FA!important; }
+.jpv2-hero h1 em,.jpv2-directory-head h1 em,
+.jpv2-hero .jpv2-eyebrow,.jpv2-directory-head .jpv2-kicker { color:#EFB45E!important; }
+.jpv2-hero p,.jpV2-hero p,.jpv2-directory-head p { color:#C7D6E1!important; }
+.jpv2-hero-meta { color:#C7D6E1!important; }
+.jpv2-text-link { color:#F5F8FA!important; }
+.jpv2-directory-search label { color:#E4EDF2!important; }
+.jpv2-directory-search input { color:#142B3E!important; background:#F8FAFB!important; }
+
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto!important; transition-duration:0.01ms!important; animation-duration:0.01ms!important; }
+}
