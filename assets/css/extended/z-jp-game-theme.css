@@ -1,6 +1,6 @@
 /* JP GAME — canonical visual system
    Loaded last from assets/css/extended/z-jp-game-theme.css.
-   PaperMod theme state: body.dark. Do not use data-theme selectors. */
+   PaperMod live theme state: html[data-theme]. Use the root attribute; :root[data-theme="dark"] is only an initialization helper. */
 :root {
   color-scheme: light;
   --theme:#F4F7F9;
@@ -23,7 +23,7 @@
   --jpv2-header-border:#D6E0E7;
   --jpv2-shadow:0 8px 26px rgba(13,35,51,.07);
 }
-body.dark {
+:root[data-theme="dark"] {
   color-scheme:dark;
   --theme:#0D1B28;
   --entry:#142A3B;
@@ -70,9 +70,10 @@ hr { border-color:var(--border); }
 .header { background:var(--jpv2-header-bg)!important; color:var(--jpv2-header-fg); border-bottom:3px solid var(--jpv2-accent); }
 .header .logo a,.header #menu a,.header #theme-toggle { color:var(--jpv2-header-fg); }
 .header #menu a { color:var(--jpv2-header-muted); }
-.header #theme-toggle #moon,.header #theme-toggle #sun { display:none!important; }
-body:not(.dark) .header #theme-toggle #moon { display:block!important; }
-body.dark .header #theme-toggle #sun { display:block!important; }
+.header #theme-toggle #moon { display:block!important; }
+.header #theme-toggle #sun { display:none!important; }
+:root[data-theme="dark"] .header #theme-toggle #moon { display:none!important; }
+:root[data-theme="dark"] .header #theme-toggle #sun { display:block!important; }
 .header #theme-toggle svg { fill:none; stroke:currentColor; }
 
 /* Consistent cards, controls and interaction states */
