@@ -1,0 +1,114 @@
+/* JP Game — hands-on add-on reviews and before/after comparisons */
+.jp-review-compare { margin: 2rem 0; }
+.jp-review-compare__stage {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.jp-review-compare__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+.jp-review-compare__stage > .jp-review-compare__image {
+  position: absolute;
+  inset: 0;
+}
+.jp-review-compare__after {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: inset(0 calc(100% - var(--compare-position)) 0 0);
+}
+.jp-review-compare__after .jp-review-compare__image {
+  position: absolute;
+  inset: 0;
+}
+.jp-review-compare__label {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  padding: 6px 10px;
+  color: #fff;
+  background: rgb(12 25 37 / 78%);
+  border: 1px solid rgb(255 255 255 / 25%);
+  border-radius: 6px;
+  font-size: .78rem;
+  font-weight: 700;
+  line-height: 1.2;
+  pointer-events: none;
+}
+.jp-review-compare__label--before { left: 12px; }
+.jp-review-compare__label--after { right: 12px; }
+.jp-review-compare__divider {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  bottom: 0;
+  left: var(--compare-position);
+  width: 2px;
+  background: #fff;
+  box-shadow: 0 0 5px rgb(0 0 0 / 65%);
+  pointer-events: none;
+}
+.jp-review-compare__divider::after {
+  content: "↔";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  transform: translate(-50%, -50%);
+  color: #142b3e;
+  background: #fff;
+  border: 2px solid #142b3e;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+.jp-review-compare__control { display: block; padding: 12px 2px 0; }
+.jp-review-compare__control input {
+  display: block;
+  width: 100%;
+  margin: 0;
+  accent-color: var(--jpv2-accent, #d99b43);
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.jp-review-compare__control input:focus-visible {
+  outline: 3px solid var(--jpv2-accent, #d99b43);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.jp-review-compare figcaption {
+  margin-top: 9px;
+  color: var(--secondary);
+  font-size: .86rem;
+  line-height: 1.55;
+}
+.jp-review-compare__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+@media (max-width: 600px) {
+  .jp-review-compare__stage { aspect-ratio: 4 / 3; }
+  .jp-review-compare__label { top: 8px; font-size: .7rem; padding: 5px 8px; }
+  .jp-review-compare__label--before { left: 8px; }
+  .jp-review-compare__label--after { right: 8px; }
+}

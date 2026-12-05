@@ -1,0 +1,45 @@
+{{- /*
+  Before/after comparison for review page bundles.
+  Example:
+  {{< before-after before="images/default.jpg" after="images/addon.jpg"
+      before-label="Default" after-label="Add-on" alt="..." caption="..." >}}
+*/ -}}
+{{- $beforePath := .Get "before" -}}
+{{- $afterPath := .Get "after" -}}
+{{- $before := .Page.Resources.GetMatch $beforePath -}}
+{{- $after := .Page.Resources.GetMatch $afterPath -}}
+{{- $beforeURL := $beforePath | relURL -}}
+{{- $afterURL := $afterPath | relURL -}}
+{{- with $before }}{{ $beforeURL = .RelPermalink }}{{ end -}}
+{{- with $after }}{{ $afterURL = .RelPermalink }}{{ end -}}
+{{- $beforeLabel := .Get "before-label" | default "Before" -}}
+{{- $afterLabel := .Get "after-label" | default "After" -}}
+{{- $alt := .Get "alt" | default "Before and after comparison" -}}
+<figure class="jp-review-compare" data-review-compare style="--compare-position: 50%">
+  <div class="jp-review-compare__stage">
+    <img class="jp-review-compare__image" src="{{ $beforeURL }}" alt="{{ $alt }} — {{ $beforeLabel }}" loading="lazy" decoding="async">
+    <div class="jp-review-compare__after">
+      <img class="jp-review-compare__image" src="{{ $afterURL }}" alt="{{ $alt }} — {{ $afterLabel }}" loading="lazy" decoding="async">
+    </div>
+    <span class="jp-review-compare__label jp-review-compare__label--before">{{ $beforeLabel }}</span>
+    <span class="jp-review-compare__label jp-review-compare__label--after">{{ $afterLabel }}</span>
+    <span class="jp-review-compare__divider" aria-hidden="true"></span>
+  </div>
+  <label class="jp-review-compare__control">
+    <span class="jp-review-compare__sr-only">Adjust before and after comparison</span>
+    <input type="range" min="0" max="100" value="50" step="1" aria-label="Reveal more of the {{ $afterLabel }} image">
+  </label>
+  {{ with .Get "caption" }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>
+<script>
+(() => {
+  const current = document.currentScript && document.currentScript.previousElementSibling;
+  const figure = current && current.matches('[data-review-compare]') ? current : null;
+  if (!figure || figure.dataset.compareReady) return;
+  figure.dataset.compareReady = 'true';
+  const range = figure.querySelector('input[type="range"]');
+  const update = () => figure.style.setProperty('--compare-position', range.value + '%');
+  range.addEventListener('input', update);
+  update();
+})();
+</script>
